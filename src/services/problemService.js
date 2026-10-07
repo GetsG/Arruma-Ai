@@ -14,8 +14,8 @@ export function adaptarProblema(p) {
   };
 }
 
-export async function listarProblemas(token) {
-  const res = await fetch(API_URLS.PROBLEM, {
+async function buscarPaginaProblemas(token, page) {
+  const res = await fetch(`${API_URLS.PROBLEM}?page=${page}`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -31,9 +31,27 @@ export async function listarProblemas(token) {
   const body = await res.json();
 
   if (body.success && Array.isArray(body.data)) {
-    return body.data.map(adaptarProblema);
+    return { itens: body.data, totalPages: Number(body.pagination?.totalPages) || 1 };
   }
-  return [];
+  return { itens: [], totalPages: 1 };
+}
+
+export async function listarProblemas(token) {
+  // A API é paginada: busca a primeira página e depois as restantes
+  const primeira = await buscarPaginaProblemas(token, 1);
+
+  const restantes = await Promise.all(
+    Array.from({ length: primeira.totalPages - 1 }, (_, i) =>
+      buscarPaginaProblemas(token, i + 2)
+    )
+  );
+
+  const vistos = new Set();
+  return [primeira, ...restantes]
+    .flatMap((p) => p.itens)
+    .filter((p) => !vistos.has(p.problemaid) && vistos.add(p.problemaid))
+    .map(adaptarProblema)
+    .sort((a, b) => b.id - a.id);
 }
 
 export async function criarProblema(payload, token) {
