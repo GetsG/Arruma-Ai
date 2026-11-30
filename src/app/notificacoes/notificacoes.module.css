@@ -48,6 +48,35 @@
     margin: 10px 0 0 0;
 }
 
+.erro{
+    width: 95%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 25px 20px;
+    border-radius: 20px;
+    background-color: white;
+    text-align: center;
+}
+
+.erro h2{
+    font-size: 20px;
+}
+
+.erro p{
+    margin: 10px 0 20px;
+}
+
+.erro button{
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 20px;
+    background-color: #23783F;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
 .imagem_sem_notificacao{
     display: flex;
     width: 300px;

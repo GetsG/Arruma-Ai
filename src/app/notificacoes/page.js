@@ -1,5 +1,7 @@
 "use client";
 
+import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import estilos from "./notificacoes.module.css";
 import semNotificacao from "../../../public/notificacoes/semNotificacao.png";
 import Image from "next/image";
@@ -7,16 +9,42 @@ import Nav from "../../componentes/Nav/Nav.jsx";
 import CardNotificacoes from "../../componentes/CardNotificacoes/Notificacoes.jsx";
 import Carregando from "../../componentes/Carregando/Carregando";
 import { useRequireAuth } from "../../hooks/useRequireAuth";
-import { MOCK_NOTIFICACOES } from "../../data/mockNotificacoes";
+import { listarNotificacoes } from "../../services/notificationService";
+import { getToken } from "../../services/authService";
 
 export default function Notificacoes() {
-  const { carregando } = useRequireAuth();
+  const router = useRouter();
+  const { carregando: authCarregando } = useRequireAuth();
 
-  if (carregando) {
+  const [notificacoes, setNotificacoes] = useState([]);
+  const [carregandoDados, setCarregandoDados] = useState(true);
+  const [erro, setErro] = useState(false);
+
+  const carregarNotificacoes = useCallback(async () => {
+    setCarregandoDados(true);
+    setErro(false);
+
+    try {
+      setNotificacoes(await listarNotificacoes(getToken()));
+    } catch (err) {
+      if (err.message === "UNAUTHORIZED") {
+        router.replace("/logar");
+        return;
+      }
+      console.error("Erro ao buscar notificações:", err);
+      setErro(true);
+    }
+
+    setCarregandoDados(false);
+  }, [router]);
+
+  useEffect(() => {
+    if (!authCarregando) carregarNotificacoes();
+  }, [authCarregando, carregarNotificacoes]);
+
+  if (authCarregando || carregandoDados) {
     return <Carregando />;
   }
-
-  const notificacoes = MOCK_NOTIFICACOES;
 
   return (
     <>
@@ -29,7 +57,15 @@ export default function Notificacoes() {
         <div className={estilos.container_main}>
           <p className={estilos.mensagem_notificacao}>Lista de Notificações:</p>
 
-          {notificacoes.length === 0 ? (
+          {erro ? (
+            <div className={estilos.erro} role="alert">
+              <h2>Não conseguimos carregar suas notificações</h2>
+              <p>Aguarde um pouquinho e tente de novo.</p>
+              <button type="button" onClick={carregarNotificacoes}>
+                Tentar novamente
+              </button>
+            </div>
+          ) : notificacoes.length === 0 ? (
             <div className={estilos.sem_notificacao}>
               <Image
                 className={estilos.imagem_sem_notificacao}
@@ -44,9 +80,9 @@ export default function Notificacoes() {
               {notificacoes.map((n) => (
                 <CardNotificacoes
                   key={n.id}
-                  titulo={n.titulo}
-                  descricao={n.descricao}
-                  data={n.data}
+                  statusId={n.statusId}
+                  mensagem={n.mensagem}
+                  dataEnvio={n.dataEnvio}
                 />
               ))}
             </div>

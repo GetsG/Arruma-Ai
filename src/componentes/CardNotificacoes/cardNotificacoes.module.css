@@ -10,6 +10,11 @@
     align-items: center;
 }
 
+.container_main{
+    min-width: 0; /* permite quebrar mensagens longas dentro do card */
+    overflow-wrap: anywhere;
+}
+
 .container_main h1{
     font-size: 17px;
 }
@@ -19,6 +24,11 @@
     margin-top: 10px;
 }
 
+.container_main .data{
+    color: #666666;
+}
+
 .icone{
     margin-left: 5px;
+    flex-shrink: 0;
 }

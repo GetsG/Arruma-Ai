@@ -5,4 +5,5 @@ export const API_URLS = {
   REGISTER: `${BASE_URL}/users`,
   USERS_ME: `${BASE_URL}/users/me`,
   PROBLEM: `${BASE_URL}/problem`,
+  NOTIFICATION: `${BASE_URL}/notification`,
 };

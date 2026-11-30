@@ -3,6 +3,8 @@ import { MapContainer, TileLayer, Marker, Polygon, useMapEvents } from "react-le
 import L from "leaflet";
 import { useState, useEffect } from "react";
 import markerImg from "../../../public/criar-ocorrencias/marker.png";
+import MarcadorUsuario from "../LocalizacaoUsuario/MarcadorUsuario.jsx";
+import { useLocalizacao } from "../../hooks/useLocalizacao";
 
 const GOIANIA_CENTER = [-16.6869, -49.2648];
 const GOIANIA_ZOOM = 12;
@@ -33,6 +35,18 @@ export default function MapaModal({ onSelect }) {
   const [posicao, setPosicao] = useState(null);
   const [erroFora, setErroFora] = useState(false);
   const [poligonos, setPoligonos] = useState([]);
+  const [mexeuNoMapa, setMexeuNoMapa] = useState(false);
+  const { localizacao } = useLocalizacao();
+
+  // Só usa a localização se ela estiver dentro de Goiânia.
+  // Caso contrário, o mapa continua centralizado na cidade.
+  const localizacaoEmGoiania =
+    localizacao &&
+    poligonos.some((p) =>
+      pontoNoPoligono(localizacao.latitude, localizacao.longitude, p)
+    )
+      ? localizacao
+      : null;
 
   useEffect(() => {
     fetch(
@@ -62,7 +76,10 @@ export default function MapaModal({ onSelect }) {
 
   function LocationMarker() {
     useMapEvents({
+      dragstart: () => setMexeuNoMapa(true),
+      zoomstart: () => setMexeuNoMapa(true),
       click(e) {
+        setMexeuNoMapa(true);
         const { lat, lng } = e.latlng;
 
         if (!dentroDeGoiania(lat, lng)) {
@@ -145,6 +162,12 @@ export default function MapaModal({ onSelect }) {
             }}
           />
         ))}
+
+        {/* Não tira o mapa do lugar se a pessoa já começou a usá-lo */}
+        <MarcadorUsuario
+          localizacao={localizacaoEmGoiania}
+          centralizar={!mexeuNoMapa}
+        />
 
         <LocationMarker />
       </MapContainer>

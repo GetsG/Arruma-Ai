@@ -1,26 +1,38 @@
 import Image from "next/image";
-import atualizada from "./Icones/solicitação_atualizada.png"
-import resolvido from "./Icones/problema_resolvido.png"
-import manutencao from "./Icones/manutencao.png"
-import recusada from "./Icones/solicitacao_recusada.png"
-import contribuicao from "./Icones/contribuicao.png"
-import estilos from "./cardNotificacoes.module.css"
+import atualizada from "./Icones/solicitação_atualizada.png";
+import resolvido from "./Icones/problema_resolvido.png";
+import cancelada from "./Icones/solicitacao_recusada.png";
+import { formatarDataHora } from "../../utils/formatarData";
+import estilos from "./cardNotificacoes.module.css";
 
-export default function Notificacoes(props){
-    return(
-        <div className={estilos.container}>
-            <Image className={estilos.icone} src={(props.titulo === "Sua solicitação foi atualizada !") ? atualizada 
-            : props.titulo === "Problema resolvido!" ? resolvido
-            : props.titulo === "Aviso de manutenção" ? manutencao
-            : props.titulo === "Solicitação recusada" ? recusada
-            : contribuicao
-             }/>
+// As chaves são os statusid da API
+const STATUS_CONFIG = {
+  1: { titulo: "Solicitação pendente", icone: atualizada },
+  2: { titulo: "Solicitação em andamento", icone: atualizada },
+  3: { titulo: "Problema resolvido!", icone: resolvido },
+  4: { titulo: "Solicitação em análise", icone: atualizada },
+  5: { titulo: "Responsável definido", icone: atualizada },
+  6: { titulo: "Solicitação cancelada", icone: cancelada },
+};
 
-            <div className={estilos.container_main}>
-                <h1>{props.titulo}</h1>
-                <p>{props.descricao}</p>
-                <p>{props.data}</p>
-            </div>
-        </div>
-    );
+const STATUS_PADRAO = {
+  titulo: "Sua solicitação foi atualizada!",
+  icone: atualizada,
+};
+
+export default function Notificacoes({ statusId, mensagem, dataEnvio }) {
+  const { titulo, icone } = STATUS_CONFIG[statusId] || STATUS_PADRAO;
+  const data = formatarDataHora(dataEnvio);
+
+  return (
+    <div className={estilos.container}>
+      <Image className={estilos.icone} src={icone} alt="" />
+
+      <div className={estilos.container_main}>
+        <h1>{titulo}</h1>
+        {mensagem && <p>{mensagem}</p>}
+        {data && <p className={estilos.data}>{data}</p>}
+      </div>
+    </div>
+  );
 }

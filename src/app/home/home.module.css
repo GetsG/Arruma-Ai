@@ -15,7 +15,7 @@
 
 .mensagem_inicio p{
     font-size: 20px;
- 
+
 }
 
 .container_topo button{
@@ -42,53 +42,3 @@
     padding: 30px 0 60px 0;
 
 }
-
-.mensagem_aviso{
-    font-weight: bold;
-    margin: 0 auto 20px;
-}
-
-.container_main button p{
-    margin: 0 auto;
-}
-
-.container_main button{
-    display: flex;
-    width: 90%;
-    height: 140px;
-    max-width: 600px; /* limite para não ficar gigante no desktop */
-    margin: 0 auto 20px;
-    align-items: center;
-    border-radius: 20px;
-    border: 0px;
-    cursor: pointer;
-}
-
-.conteudo{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-content: center;
-    margin: 0 auto;
-    text-align: center;
-    color: black;
-}
-
-.conteudo h2{
-    margin-bottom: 10px;
-    margin-right: 20px;
-    color: black;
-}
-
-.conteudo p{
-    margin-bottom: 20px;
-    margin-right: 20px;
-    color: black;
-}
-
-.icones{
-    width: 50px;
-    height: 50px;
-    margin: 20px 20px 20px 20px;
-}
-
