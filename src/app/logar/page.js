@@ -113,7 +113,7 @@ export default function Logar() {
 
           {/* LINKS */}
           <div className={estilos.links}>
-            <a href="#" className={estilos.link}>Esqueci a senha</a>
+            <Link href="/esqueci_senha" className={estilos.link}>Esqueci a senha</Link>
             <Link href="/registrar" className={estilos.link}>Criar conta</Link>
           </div>
 

@@ -1,0 +1,51 @@
+/* Mesmo visual da tela de login */
+.pagina { composes: pagina from "../logar/logar.module.css"; }
+.topo { composes: topo from "../logar/logar.module.css"; }
+.logoWrapper { composes: logoWrapper from "../logar/logar.module.css"; }
+.appNome { composes: appNome from "../logar/logar.module.css"; }
+.appSlogan { composes: appSlogan from "../logar/logar.module.css"; }
+.card { composes: card from "../logar/logar.module.css"; }
+.cardTitulo { composes: cardTitulo from "../logar/logar.module.css"; }
+.cardSubtitulo { composes: cardSubtitulo from "../logar/logar.module.css"; }
+.form { composes: form from "../logar/logar.module.css"; }
+.campo { composes: campo from "../logar/logar.module.css"; }
+.label { composes: label from "../logar/logar.module.css"; }
+.input { composes: input from "../logar/logar.module.css"; }
+.campoSenha { composes: campoSenha from "../logar/logar.module.css"; }
+.toggleSenha { composes: toggleSenha from "../logar/logar.module.css"; }
+.iconeOlho { composes: iconeOlho from "../logar/logar.module.css"; }
+.links { composes: links from "../logar/logar.module.css"; }
+.erroField { composes: erroField from "../logar/logar.module.css"; }
+
+.link {
+    composes: link from "../logar/logar.module.css";
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.btnPrincipal {
+    composes: btnEntrar from "../logar/logar.module.css";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.erro {
+    composes: erro from "../logar/logar.module.css";
+    margin-bottom: 14px;
+}
+
+.sucesso {
+    background: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    color: #166534;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 12px 14px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere; /* e-mails longos */
+}
